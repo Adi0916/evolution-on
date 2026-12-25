@@ -12,12 +12,10 @@
 
 #include <gtk/gtk.h>
 
-#define NOTIF_SCHEMA "org.gnome.evolution.plugin.mail-notification"
 #define TRAY_SCHEMA "org.gnome.evolution.plugin.evolution-on"
 #define CONF_KEY_HIDDEN_ON_STARTUP "hidden-on-startup"
 #define CONF_KEY_HIDE_ON_MINIMIZE "hide-on-minimize"
 #define CONF_KEY_HIDE_ON_CLOSE "hide-on-close"
-#define CONF_KEY_STATUS_NOTIFICATION "notify-status-notification"
 
 gboolean evolution_on_setting_enabled(const gchar *schema, const gchar *key);
 GtkWidget *evolution_on_settings_create_widget(void);

@@ -44,19 +44,6 @@ evolution_on_settings_create_widget(void)
 
 	g_object_unref(settings);
 
-#ifdef HAVE_LIBNOTIFY
-	settings = g_settings_new(NOTIF_SCHEMA);
-	{
-		GtkWidget *check = gtk_check_button_new_with_mnemonic(
-			_("Show a notification for new mail"));
-		gtk_box_pack_start(GTK_BOX(box), check, FALSE, FALSE, 0);
-		g_settings_bind(settings, CONF_KEY_STATUS_NOTIFICATION,
-			G_OBJECT(check), "active", G_SETTINGS_BIND_DEFAULT);
-		gtk_widget_show(check);
-	}
-	g_object_unref(settings);
-#endif
-
 	gtk_widget_show(box);
 	return box;
 }

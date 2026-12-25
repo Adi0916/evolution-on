@@ -94,19 +94,6 @@ if not appindicator_dep.found()
   error('AppIndicator development files not found')
 endif
 
-libnotify_dep = dependency('libnotify', version: '>=0.5.1', required: false)
-libnotify_version_int = 0
-if libnotify_dep.found()
-  libnotify_parts = libnotify_dep.version().split('.')
-  libnotify_major = libnotify_parts[0].to_int()
-  libnotify_minor = libnotify_parts[1].to_int()
-  libnotify_micro = 0
-  if libnotify_parts.length() > 2
-    libnotify_micro = libnotify_parts[2].to_int()
-  endif
-  libnotify_version_int = libnotify_major * 1000000 + libnotify_minor * 1000 + libnotify_micro
-endif
-
 config = configuration_data()
 config.set_quoted('GETTEXT_PACKAGE', 'evolution-on')
 config.set_quoted(
@@ -115,13 +102,9 @@ config.set_quoted(
 )
 config.set('EVOLUTION_VERSION', evolution_version_int)
 config.set_quoted('EVOLUTION_VERSION_STRING', evolution_exec_version)
-config.set('LIBNOTIFY_VERSION', libnotify_version_int)
 config.set('HAVE_LIBAPPINDICATOR', 1)
 if appindicator_uses_ayatana
   config.set('HAVE_AYATANA_APPINDICATOR', 1)
-endif
-if libnotify_dep.found()
-  config.set('HAVE_LIBNOTIFY', 1)
 endif
 
 configure_file(
@@ -147,6 +130,7 @@ configure_file(
 
 subdir('data')
 subdir('po')
+subdir('tests')
 
 gnome = import('gnome')
 gnome.post_install(glib_compile_schemas: true)

@@ -37,9 +37,7 @@ After installation:
 1. Restart Evolution completely.
 2. In Evolution, open **Edit → Preferences → Plugins** and enable **Evolution On**.
 
-The GNOME Shell **AppIndicator and KStatusNotifierItem Support** extension displays the
-tray icon. If the icon does not appear, enable that extension in **Extensions**
-and log out and back in.
+The GNOME Shell **AppIndicator and KStatusNotifierItem Support** extension (on Debian) or the **Ubuntu AppIndicators** extension (pre-installed by default on Ubuntu) displays the tray icon. If the icon does not appear, install and enable the relevant extension in **Extensions**, then log out and back in.
 
 ## Tray icons
 

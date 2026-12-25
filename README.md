@@ -1,62 +1,108 @@
 # Evolution On
 
-Evolution On keeps Evolution running in the background. It hides the window
-when Evolution starts, is minimized, or is closed. Use the AppIndicator tray
-menu to show the window again or quit Evolution.
+Evolution On keeps the Evolution mail client running in the background and adds
+a system tray menu for showing, hiding, or quitting the application.
 
-The indicator changes to its attention state when new mail arrives. If
-`libnotify` is installed, Evolution On can also show a desktop notification.
+> **Project status:** This repository is a community effort to revive and
+> maintain the legacy Evolution On plugin. The original project appears no
+> longer actively maintained. This is not an official Evolution or GNOME
+> project. The plugin depends on Evolution's legacy EPlugin interface, so it
+> only works with Evolution versions that still support it.
 
-## Install dependencies
+**[Install](#install)** · [Icons](#tray-icons) · [Usage](#usage) · [Settings](#settings) ·
+[Troubleshooting](#troubleshooting) · [Credits](#credits) · [License](#license)
 
-On Debian or Ubuntu, install the build tools, Evolution headers, AppIndicator
-library, and Ubuntu's GNOME Shell AppIndicator integration:
+## Install
+
+These instructions are for Ubuntu and Debian. Install the build dependencies:
 
 ```sh
 sudo apt update
-sudo apt install build-essential autoconf automake libtool intltool \
+sudo apt install -y git build-essential autoconf automake libtool intltool \
   gnome-common pkg-config libgtk-3-dev evolution-dev \
   libayatana-appindicator3-dev libnotify-dev \
   gnome-shell-extension-appindicator
 ```
 
-The GNOME extension is named **AppIndicator and KStatusNotifierItem Support**
-and displays indicators; it is not the library used to compile this plugin.
-The development package above provides that library. `configure` also accepts
-the classic `appindicator3-0.1` development package if it is installed instead.
-
-Ubuntu normally enables its AppIndicator GNOME Shell extension by default. If
-the tray icon does not appear, enable **AppIndicator and KStatusNotifierItem
-Support** in the **Extensions** application and log out and back in. No
-additional tray or Quick Settings extension is required.
-
-## Build and install
-
-From the repository directory, run:
+Clone, build, and install the plugin:
 
 ```sh
+git clone https://github.com/Adi0916/evolution-on.git
+cd evolution-on
 ./autogen.sh
 ./configure --prefix=/usr
 make
 sudo make install
 ```
 
-The installer automatically detects Evolution's plugin directory. The
-`configure` output prints the directory used; no plugin path needs to be
-selected.
+After installation:
 
-Restart Evolution and enable **Evolution On** in **Edit → Plugins**.
+1. Restart Evolution completely.
+2. In Evolution, open **Edit → Plugins** and enable **Evolution On**.
 
-## Use
+The GNOME Shell **AppIndicator and KStatusNotifierItem Support** extension displays the
+tray icon. If the icon does not appear, enable that extension in **Extensions**
+and log out and back in.
 
-The tray menu lets you show or hide Evolution, open **Properties**, or choose
-**Quit**. All three hide options are enabled by default and can be changed in
-**Properties**. Hiding or closing the window leaves Evolution running.
+## Tray icons
 
-When new mail arrives, the AppIndicator icon switches to its attention state.
-Selecting the indicator opens Evolution and selects the folder that received
-the latest message. Desktop notifications are also available when supported
-and enabled in **Properties**.
+| Icon | Meaning |
+| :---: | --- |
+| <img width="64" height="64" alt="mail-unread" src="https://github.com/user-attachments/assets/20208ba9-294b-4a89-9458-0af1063e64ef" /> | New, unread mail |
+| <img width="64" height="64" alt="evolution" src="https://github.com/user-attachments/assets/9cdb844d-cac1-41fb-a80b-07b0d914ebb3" /> | Mail has been read |
 
-This plugin requires an Evolution version that still supports the legacy
-EPlugin interface.
+
+
+
+
+## Usage
+
+- Closing or minimizing Evolution's window hides it; Evolution keeps running.
+- Use the tray menu to show or hide Evolution, open **Properties**, or **Quit**.
+- The tray icon changes to its attention state when new mail arrives. Showing
+  Evolution from the tray menu takes you to the folder that received the latest
+  new mail.
+- Desktop notifications are available when the plugin is built with `libnotify`
+  and notifications are enabled in **Properties**.
+
+## Settings
+
+Open **Properties** from the tray menu to change:
+
+- **Hide on startup**
+- **Hide on minimize**
+- **Hide on close**
+- **Show a notification for new mail** (available when built with `libnotify`)
+
+The three hide options are enabled by default.
+
+## Troubleshooting
+
+**No tray icon?** Enable **AppIndicator and KStatusNotifierItem Support** in
+the **Extensions** app, then log out and back in.
+
+**The plugin does not work with your Evolution version?** It requires an
+Evolution version that still supports the legacy EPlugin interface.
+
+## Credits
+
+This repository builds on earlier work:
+
+- **Kostadin Atanasov** is credited in the original Evolution On sources.
+- **Lucian Langa** initiated and maintained the earlier evolution-tray plugin.
+- **Edwin Stang** is credited as a contributor to that plugin.
+- **Adi0916** is reviving and maintaining this repository.
+
+GitHub lists these accounts as contributors to this repository:
+[KostadinAtanasov](https://github.com/KostadinAtanasov),
+[Adi0916](https://github.com/Adi0916), [vuntz](https://github.com/vuntz),
+[mathieu-lemay](https://github.com/mathieu-lemay),
+[vkulpa](https://github.com/vkulpa), [FunkyM](https://github.com/FunkyM),
+[rtimush](https://github.com/rtimush), and [subes](https://github.com/subes).
+See the [GitHub contributors page](https://github.com/Adi0916/evolution-on/graphs/contributors)
+for the up-to-date list.
+
+## License
+
+This project is distributed under the GNU General Public License, version 2
+or (at your option) any later version. See [COPYING](COPYING).

@@ -64,10 +64,12 @@
 /src/*.la
 /src/*.lo
 /src/*.o
-/src/org-gnome-evolution-on.eplug
-/src/org-gnome-evolution-on.eplug.in
-/src/org.gnome.evolution.plugin.evolution-on.gschema.xml
-/src/org.gnome.evolution.plugin.evolution-on.gschema.valid
+/data/Makefile
+/data/Makefile.in
+/data/org-gnome-evolution-on.eplug
+/data/org-gnome-evolution-on.eplug.in
+/data/org.gnome.evolution.plugin.evolution-on.gschema.xml
+/data/org.gnome.evolution.plugin.evolution-on.gschema.valid
 /so_locations
 /stamp-h1
 /tags

@@ -1,4 +1,4 @@
-SUBDIRS = src po
+SUBDIRS = src data po
 
 ## We dist autogen.sh since this is an example program
 ## Real-world programs do not need to distribute autogen.sh

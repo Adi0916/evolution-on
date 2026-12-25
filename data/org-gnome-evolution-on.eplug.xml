@@ -8,9 +8,9 @@
 	localedir="@LOCALEDIR@"
 	name="Evolution On">
 	<description>Support for controling Evolution from system tray</description>
+	<author name="Michał Skowron" email="michal.290305.sk@gmail.com"/>
 	<author name="Lucian Langa" email="lucilanga@gnome.org"/>
 	<author name="Kostadin Atanasov" email="pranayama111@gmail.com"/>
-	<author name="Michał Skowron" email="michal.290305.sk@gmail.com"/>
 	<author name="vuntz"/>
 	<author name="mathieu-lemay"/>
 	<author name="vkulpa"/>

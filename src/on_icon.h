@@ -21,10 +21,6 @@
 #endif
 #endif
 
-#ifdef HAVE_LIBNOTIFY
-#include <libnotify/notify.h>
-#endif
-
 typedef void (*EvolutionOnPropertiesFunc)(GtkMenuItem *, gpointer);
 typedef void (*EvolutionOnQuitFunc)(GtkMenuItem *, gpointer);
 typedef void (*EvolutionOnToggleWindowFunc)(void);
@@ -35,12 +31,6 @@ struct OnIcon {
 	EvolutionOnPropertiesFunc properties_func;
 	EvolutionOnQuitFunc quit_func;
 	EvolutionOnToggleWindowFunc toggle_window_func;
-#ifdef HAVE_LIBNOTIFY
-	NotifyNotification *notify;
-#endif
-	gchar *uri;
-	gint status_count;
-	gboolean winnotify;
 };
 
 #define ONICON_NEW { 0 }

@@ -46,29 +46,18 @@
 #include <mail/e-mail-backend.h>
 #include <mail/em-folder-tree.h>
 
-#ifdef HAVE_LIBNOTIFY
-#include <libnotify/notify.h>
-#endif
-
 #include "on_icon.h"
+#include "on_mail_state.h"
 #include "on_properties.h"
 
 static gboolean startup_visibility_handled = FALSE;
 static struct OnIcon on_icon = ONICON_NEW;
+static struct OnMailState mail_state = { 0 };
 
 static void
-clear_notification(void)
+clear_mail_status(void)
 {
-#ifdef HAVE_LIBNOTIFY
-	if (on_icon.notify) {
-		notify_notification_close(on_icon.notify, NULL);
-		g_clear_object(&on_icon.notify);
-	}
-#endif
-
-	g_clear_pointer(&on_icon.uri, g_free);
-	on_icon.status_count = 0;
-	on_icon.winnotify = FALSE;
+	on_mail_state_clear(&mail_state);
 	on_icon_set_status(&on_icon, FALSE);
 }
 
@@ -92,7 +81,7 @@ select_notified_folder(void)
 	EShellSidebar *sidebar;
 	EMFolderTree *folder_tree = NULL;
 
-	if (!on_icon.uri)
+	if (!mail_state.folder_uri)
 		return;
 
 	shell_view = e_shell_window_get_shell_view(on_icon.evo_window, "mail");
@@ -102,7 +91,7 @@ select_notified_folder(void)
 	sidebar = e_shell_view_get_shell_sidebar(shell_view);
 	g_object_get(sidebar, "folder-tree", &folder_tree, NULL);
 	if (folder_tree) {
-		em_folder_tree_set_selected(folder_tree, on_icon.uri, FALSE);
+		em_folder_tree_set_selected(folder_tree, mail_state.folder_uri, FALSE);
 		g_object_unref(folder_tree);
 	}
 }
@@ -115,7 +104,7 @@ toggle_window(void)
 	set_window_visible(show);
 	if (show)
 		select_notified_folder();
-	clear_notification();
+	clear_mail_status();
 }
 
 static void
@@ -147,122 +136,18 @@ do_properties(GtkMenuItem *item, gpointer user_data)
 }
 
 static void
-new_notify_status(EMEventTargetFolder *target)
+set_new_mail_status(EMEventTargetFolder *target)
 {
-	EShell *shell = e_shell_get_default();
-	EShellBackend *shell_backend;
-	EMailBackend *backend;
-	EMailSession *session;
-	ESourceRegistry *registry;
-	ESource *source;
-	CamelStore *store = NULL;
-	gchar *folder_name = NULL;
-	gchar *display_folder;
-	gchar *message;
-	const gchar *source_name = NULL;
-	const gchar *uid;
-
-	g_clear_pointer(&on_icon.uri, g_free);
-	on_icon.uri = g_strdup(target->folder_name);
-
-	uid = camel_service_get_uid(CAMEL_SERVICE(target->store));
-	registry = e_shell_get_registry(shell);
-	source = e_source_registry_ref_source(registry, uid);
-	if (source) {
-		source_name = e_source_get_display_name(source);
-	}
-
-	shell_backend = e_shell_get_backend_by_name(shell, "mail");
-	backend = E_MAIL_BACKEND(shell_backend);
-	session = e_mail_backend_get_session(backend);
-	e_mail_folder_uri_parse(CAMEL_SESSION(session), target->folder_name,
-		&store, &folder_name, NULL);
-
-	if (source_name && folder_name)
-		display_folder = g_strdup_printf("%s/%s", source_name, folder_name);
-	else
-		display_folder = g_strdup(folder_name ? folder_name : target->folder_name);
-
-	g_clear_object(&source);
-	g_clear_object(&store);
-	g_free(folder_name);
-
-	on_icon.status_count = target->new;
-	message = g_strdup_printf(
-		ngettext("You have received %d new message\nin %s.",
-			"You have received %d new messages\nin %s.",
-			on_icon.status_count),
-		on_icon.status_count, display_folder);
-	g_free(display_folder);
-
-	if (target->msg_sender) {
-		gchar *line = g_strdup_printf(_("From: %s"), target->msg_sender);
-		gchar *updated = g_strconcat(message, "\n", line, NULL);
-		g_free(line);
-		g_free(message);
-		message = updated;
-	}
-
-	if (target->msg_subject) {
-		gchar *line = g_strdup_printf(_("Subject: %s"), target->msg_subject);
-		gchar *updated = g_strconcat(message, "\n", line, NULL);
-		g_free(line);
-		g_free(message);
-		message = updated;
-	}
-
-	on_icon_set_status(&on_icon, TRUE);
-
-#ifdef HAVE_LIBNOTIFY
-	if (evolution_on_setting_enabled(NOTIF_SCHEMA, CONF_KEY_STATUS_NOTIFICATION)) {
-		static gboolean notify_initialized = FALSE;
-		GError *error = NULL;
-		gchar *safe_message;
-
-		if (!notify_initialized) {
-			notify_initialized = notify_init("evolution-mail-notification");
-		}
-
-		if (notify_initialized) {
-			if (on_icon.notify) {
-				notify_notification_close(on_icon.notify, NULL);
-				g_clear_object(&on_icon.notify);
-			}
-
-			safe_message = g_markup_escape_text(message, -1);
-#if LIBNOTIFY_VERSION < 7000
-			on_icon.notify = notify_notification_new(
-				_("New email"), safe_message, "mail-unread", NULL);
-#else
-			on_icon.notify = notify_notification_new(
-				_("New email"), safe_message, "mail-unread");
-#endif
-			notify_notification_set_urgency(
-				on_icon.notify, NOTIFY_URGENCY_NORMAL);
-			notify_notification_set_timeout(
-				on_icon.notify, NOTIFY_EXPIRES_DEFAULT);
-			if (!notify_notification_show(on_icon.notify, &error)) {
-				g_warning("Could not show new-mail notification: %s",
-					error ? error->message : "unknown error");
-				g_clear_error(&error);
-			}
-			g_free(safe_message);
-		} else {
-			g_warning("Could not initialize desktop notifications");
-		}
-	}
-#endif
-
-	on_icon.winnotify = TRUE;
-	g_free(message);
+	if (on_mail_state_set_new(
+			&mail_state, target->folder_name, target->new))
+		on_icon_set_status(&on_icon, TRUE);
 }
 
 void
 org_gnome_evolution_on_folder_changed(EPlugin *plugin,
 		EMEventTargetFolder *target)
 {
-	if (target->new > 0)
-		new_notify_status(target);
+	set_new_mail_status(target);
 }
 
 void
@@ -270,17 +155,16 @@ org_gnome_mail_read_notify(EPlugin *plugin, EMEventTargetMessage *target)
 {
 	CamelMessageInfo *info;
 
-	if (g_atomic_int_get(&on_icon.status_count) == 0)
+	if (!on_mail_state_has_unread(&mail_state))
 		return;
 
 	info = camel_folder_get_message_info(target->folder, target->uid);
 	if (info) {
 		guint flags = camel_message_info_get_flags(info);
 
-		if (!(flags & CAMEL_MESSAGE_SEEN)
-				&& g_atomic_int_dec_and_test(&on_icon.status_count)) {
+		if (on_mail_state_mark_read(
+				&mail_state, !(flags & CAMEL_MESSAGE_SEEN))) {
 			on_icon_set_status(&on_icon, FALSE);
-			on_icon.winnotify = FALSE;
 		}
 
 #if EVOLUTION_VERSION < 31192
@@ -312,7 +196,7 @@ window_state_event(GtkWidget *widget, GdkEventWindowState *event)
 			&& (event->changed_mask & GDK_WINDOW_STATE_ICONIFIED)
 			&& (event->new_window_state & GDK_WINDOW_STATE_ICONIFIED)) {
 		set_window_visible(FALSE);
-		clear_notification();
+		clear_mail_status();
 	}
 
 	return FALSE;
@@ -325,7 +209,7 @@ on_quit_requested(EShell *shell, EShellQuitReason reason, gpointer user_data)
 			&& evolution_on_setting_enabled(TRAY_SCHEMA, CONF_KEY_HIDE_ON_CLOSE)) {
 		e_shell_cancel_quit(shell);
 		set_window_visible(FALSE);
-		clear_notification();
+		clear_mail_status();
 	}
 
 	return TRUE;

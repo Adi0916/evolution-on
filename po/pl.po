@@ -21,9 +21,6 @@ msgstr "Ukrywaj po minimalizacji"
 msgid "Hide on close"
 msgstr "Ukrywaj po zamknięciu"
 
-msgid "Show a notification for new mail"
-msgstr "Pokazuj powiadomienie o nowej wiadomości"
-
 msgid "Show Evolution"
 msgstr "Pokaż Evolution"
 
@@ -45,20 +42,5 @@ msgstr "Właściwości"
 msgid "Quit"
 msgstr "Zakończ"
 
-msgid "From: %s"
-msgstr "Od: %s"
-
-msgid "Subject: %s"
-msgstr "Temat: %s"
-
-msgid "New email"
-msgstr "Nowa wiadomość"
-
 msgid "Support for controling Evolution from system tray"
 msgstr "Obsługa Evolution z paska systemowego"
-
-msgid "You have received %d new message\nin %s."
-msgid_plural "You have received %d new messages\nin %s."
-msgstr[0] "Otrzymałeś %d nową wiadomość\nw %s."
-msgstr[1] "Otrzymałeś %d nowe wiadomości\nw %s."
-msgstr[2] "Otrzymałeś %d nowych wiadomości\nw %s."

@@ -97,7 +97,6 @@ on_icon_create(struct OnIcon *on_icon,
 	on_icon->properties_func = properties_func;
 	on_icon->quit_func = quit_func;
 	on_icon->toggle_window_func = toggle_window_func;
-	on_icon->winnotify = FALSE;
 
 	icon = e_icon_factory_get_icon_filename(
 		"evolution", GTK_ICON_SIZE_LARGE_TOOLBAR);

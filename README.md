@@ -17,8 +17,8 @@ These instructions are for Ubuntu and Debian. Install the build dependencies:
 ```sh
 sudo apt update
 sudo apt install -y git build-essential meson ninja-build gettext pkg-config \
-  libgtk-3-dev evolution-dev \
-  libayatana-appindicator3-dev libnotify-dev \
+  libgtk-3-dev evolution-dev libebook1.2-dev \
+  libayatana-appindicator3-dev \
   gnome-shell-extension-appindicator
 ```
 
@@ -54,8 +54,7 @@ The GNOME Shell **AppIndicator and KStatusNotifierItem Support** extension (on D
 - The tray icon changes to its attention state when new mail arrives. Showing
   Evolution from the tray menu takes you to the folder that received the latest
   new mail.
-- Desktop notifications are available when the plugin is built with `libnotify`
-  and notifications are enabled in **Properties**.
+- Evolution handles desktop notifications independently of the tray plugin.
 
 ## Settings
 
@@ -64,4 +63,11 @@ Open **Properties** from the tray menu to change:
 - **Hide on startup**
 - **Hide on minimize**
 - **Hide on close**
-- **Show a notification for new mail** (available when built with `libnotify`)
+
+## Tests
+
+Run the GLib tests after configuring the build:
+
+```sh
+meson test -C _build --print-errorlogs
+```

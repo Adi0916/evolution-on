@@ -104,5 +104,4 @@ for the up-to-date list.
 
 ## License
 
-This project is distributed under the GNU General Public License, version 2
-or (at your option) any later version. See [LICENSE](LICENSE).
+This project is distributed under the GNU General Public License, version 2. See [LICENSE](LICENSE).

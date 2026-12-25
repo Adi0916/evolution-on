@@ -9,7 +9,7 @@ a system tray menu for showing, hiding, or quitting the application.
 > project. The plugin depends on Evolution's legacy EPlugin interface, so it
 > only works with Evolution versions that still support it.
 
-**[Install](#install)** · [Usage](#usage) · [Settings](#settings) ·
+**[Install](#install)** · [Icons](#tray-icons) · [Usage](#usage) · [Settings](#settings) ·
 [Troubleshooting](#troubleshooting) · [Credits](#credits) · [License](#license)
 
 ## Install
@@ -35,18 +35,21 @@ make
 sudo make install
 ```
 
-`configure` detects Evolution's plugin installation directory and prints the
-path it will use.
-
 After installation:
 
 1. Restart Evolution completely.
 2. In Evolution, open **Edit → Plugins** and enable **Evolution On**.
 
-The AppIndicator development package is needed to build the plugin. The GNOME
-Shell **AppIndicator and KStatusNotifierItem Support** extension displays the
+The GNOME Shell **AppIndicator and KStatusNotifierItem Support** extension displays the
 tray icon. If the icon does not appear, enable that extension in **Extensions**
 and log out and back in.
+
+## Tray icons
+
+| Icon | Meaning |
+| :---: | --- |
+| <img src="docs/icons/mail-unread.png" width="32" alt="Closed envelope"> | New, unread mail |
+| <img src="docs/icons/mail-read.png" width="32" alt="Open envelope with a clock"> | Mail has been read |
 
 ## Usage
 

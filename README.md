@@ -48,8 +48,12 @@ and log out and back in.
 
 | Icon | Meaning |
 | :---: | --- |
-| <img src="docs/icons/mail-unread.png" width="32" alt="Closed envelope"> | New, unread mail |
-| <img src="docs/icons/mail-read.png" width="32" alt="Open envelope with a clock"> | Mail has been read |
+| <img width="64" height="64" alt="mail-unread" src="https://github.com/user-attachments/assets/20208ba9-294b-4a89-9458-0af1063e64ef" /> | New, unread mail |
+| <img width="64" height="64" alt="evolution" src="https://github.com/user-attachments/assets/9cdb844d-cac1-41fb-a80b-07b0d914ebb3" /> | Mail has been read |
+
+
+
+
 
 ## Usage
 

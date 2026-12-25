@@ -3,13 +3,20 @@
 <e-plugin
 	type="shlib"
 	id="org.gnome.evolution.plugin.evolution-on"
-	location="+PLUGIN_INSTALL_DIR+/liborg-gnome-evolution-on.so"
-	domain="+GETTEXT_PACKAGE+"
-	localedir="+LOCALEDIR+"
-	_name="Evolution On">
-	<_description>Support for controling Evolution from system tray</_description>
+	location="@PLUGIN_INSTALL_DIR@/liborg-gnome-evolution-on.so"
+	domain="@GETTEXT_PACKAGE@"
+	localedir="@LOCALEDIR@"
+	name="Evolution On">
+	<description>Support for controling Evolution from system tray</description>
 	<author name="Lucian Langa" email="lucilanga@gnome.org"/>
 	<author name="Kostadin Atanasov" email="pranayama111@gmail.com"/>
+	<author name="Michał Skowron" email="michal.290305.sk@gmail.com"/>
+	<author name="vuntz"/>
+	<author name="mathieu-lemay"/>
+	<author name="vkulpa"/>
+	<author name="FunkyM"/>
+	<author name="rtimush"/>
+	<author name="subes"/>
 
 	<hook class="org.gnome.evolution.ui:1.0">
 		<ui-manager id="org.gnome.evolution.mail">

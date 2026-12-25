@@ -17,7 +17,7 @@ These instructions are for Ubuntu and Debian. Install the build dependencies:
 ```sh
 sudo apt update
 sudo apt install -y git build-essential meson ninja-build gettext pkg-config \
-  libgtk-3-dev evolution-dev \
+  libgtk-3-dev evolution-dev libebook1.2-dev \
   libayatana-appindicator3-dev \
   gnome-shell-extension-appindicator
 ```
@@ -63,3 +63,11 @@ Open **Properties** from the tray menu to change:
 - **Hide on startup**
 - **Hide on minimize**
 - **Hide on close**
+
+## Tests
+
+Run the GLib tests after configuring the build:
+
+```sh
+meson test -C _build --print-errorlogs
+```
